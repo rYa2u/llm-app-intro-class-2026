@@ -17,6 +17,7 @@ MODULES = ['settings', 'main', 'llm', 'knowledge', 'embeddings', 'assignment_too
 @pytest.fixture
 def load_app(tmp_path, monkeypatch):
     monkeypatch.setenv('DEMO_MODE', 'true')
+    monkeypatch.setenv('FREE_MODE', 'true')
     def load(relative):
         for name in MODULES:
             sys.modules.pop(name, None)
@@ -375,3 +376,27 @@ def test_study_support_evaluator_rejects_api(load_app, monkeypatch):
     with pytest.raises(SystemExit) as error:
         runpy.run_path(str(directory / 'evaluate.py'), run_name='__main__')
     assert error.value.code == 2
+
+
+def test_study_support_api_answer_with_mock_sdk(load_app, monkeypatch):
+    main, _ = load_app('your-app')
+    llm = importlib.import_module('llm')
+    monkeypatch.setattr(llm, 'DEMO_MODE', False)
+    monkeypatch.setattr(main, 'DEMO_MODE', False)
+    requests = []
+    def handle(request):
+        body = json.loads(request.content)
+        requests.append(body)
+        assert 'ModuleNotFoundError' in body['input']
+        assert '参考資料' in body['input']
+        assert body['store'] is False
+        return httpx.Response(200, json=response_json([
+            message('使用中のPythonと仮想環境を確認してください。[資料3]')]))
+    sdk = OpenAI(api_key='test-only', http_client=httpx.Client(transport=httpx.MockTransport(handle)))
+    monkeypatch.setattr(llm, 'make_client', lambda:sdk)
+    response = TestClient(main.app).post('/api/ask', json={
+        'question':'ModuleNotFoundErrorが出たら？', 'search_text':'ModuleNotFoundError'})
+    assert response.status_code == 200
+    assert '[資料3]' in response.json()['answer']
+    assert response.json()['demo_mode'] is False
+    assert len(requests) == 1

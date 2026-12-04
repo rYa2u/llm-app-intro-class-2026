@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-04T19:53:52.024939+09:00",
+  "mode": "api",
+  "model": "gpt-6-luna",
+  "top_k": 3,
+  "results": [
+    {
+      "id": 1,
+      "question": "Windowsで仮想環境を有効にするには？",
+      "search_text": "仮想環境 PowerShell",
+      "expected_headings": [
+        "仮想環境"
+      ],
+      "expected": "PowerShellの有効化コマンドとルートの確認",
+      "http_status": 200,
+      "retrieval_ok": true,
+      "result": {
+        "answer": "Windows PowerShellで、リポジトリのルート（`requirements-dev.txt` と `session07` がある場所）から、次を実行してください。[資料1]\n\n1. 仮想環境が既にある場合：\n   ```powershell\n   .\\.venv\\Scripts\\Activate.ps1\n   ```\n2. 有効化できない場合は、仮想環境のPythonを直接指定できます：\n   ```powershell\n   .\\.venv\\Scripts\\python.exe\n   ```\n3. 仮想環境がまだない場合は、作成して依存パッケージを入れます：\n   ```powershell\n   python -m venv .venv\n   .\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt\n   ``` [資料1]",
+        "input_tokens": 867,
+        "output_tokens": 183,
+        "sources": [
+          {
+            "id": 1,
+            "source": "01-start.md",
+            "title": "WindowsでのPython・FastAPI起動ノート",
+            "heading": "仮想環境",
+            "body": "対象はWindows PowerShell。リポジトリのルートはrequirements-dev.txtとsession07フォルダがある場所です。\n既に.venvがある場合は、ルートで .\\.venv\\Scripts\\Activate.ps1 を実行します。\n有効化できない場合も、ルートから .\\.venv\\Scripts\\python.exe を指定すれば、その仮想環境のPythonを使えます。実行ポリシーをむやみに変更せず、まずこの方法を試します。\n仮想環境がまだない場合は python -m venv .venv で作成し、.\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt で教材の依存パッケージを入れます。\n現在使っているPythonは python -c \"import sys; print(sys.executable)\" で確認できます。",
+            "score": 2
+          },
+          {
+            "id": 7,
+            "source": "03-data.md",
+            "title": "資料更新と検索の学習ノート",
+            "heading": "検索語と根拠不足",
+            "body": "キーワード検索の検索語は「仮想環境 PowerShell」「ModuleNotFoundError」「8000 ポート」のように空白で区切ります。質問文と検索語は別に入力します。\n資料の見出しや本文と同じ語を含めると探しやすくなります。言い換えだけでは必要な資料が見つからない場合があります。\n結果が0件なら検索語を変更します。結果があっても質問の答えを含むとは限りません。原本と見出しを確認し、根拠不足なら回答を保留します。来年度の試験日など、このノートに載っていない情報は推測しません。",
+            "score": 2
+          },
+          {
+            "id": 3,
+            "source": "02-errors.md",
+            "title": "Python・FastAPIのエラー対処ノート",
+            "heading": "ModuleNotFoundError",
+            "body": "ModuleNotFoundError: No module named 'uvicorn' などは、使用中のPythonでそのパッケージを読み込めない状態です。uvicornがない場合も、最初に仮想環境と使用中のPythonを確認します。\nルートで .\\.venv\\Scripts\\python.exe -c \"import sys; print(sys.executable)\" を実行します。仮想環境がなければ作成し、ルートで .\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt を実行します。\nその後、同じPythonで .\\.venv\\Scripts\\python.exe your-app\\main.py を実行します。別のPythonにインストールしても、起動に使うPythonからは読めないことがあります。\n「必要な部品がない」だけでは原因を断定できません。秘密情報を除いたエラー名と実行した場所を確認します。",
+            "score": 1
+          }
+        ],
+        "context": "[資料1] WindowsでのPython・FastAPI起動ノート / 仮想環境\n対象はWindows PowerShell。リポジトリのルートはrequirements-dev.txtとsession07フォルダがある場所です。\n既に.venvがある場合は、ルートで .\\.venv\\Scripts\\Activate.ps1 を実行します。\n有効化できない場合も、ルートから .\\.venv\\Scripts\\python.exe を指定すれば、その仮想環境のPythonを使えます。実行ポリシーをむやみに変更せず、まずこの方法を試します。\n仮想環境がまだない場合は python -m venv .venv で作成し、.\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt で教材の依存パッケージを入れます。\n現在使っているPythonは python -c \"import sys; print(sys.executable)\" で確認できます。\n\n[資料7] 資料更新と検索の学習ノート / 検索語と根拠不足\nキーワード検索の検索語は「仮想環境 PowerShell」「ModuleNotFoundError」「8000 ポート」のように空白で区切ります。質問文と検索語は別に入力します。\n資料の見出しや本文と同じ語を含めると探しやすくなります。言い換えだけでは必要な資料が見つからない場合があります。\n結果が0件なら検索語を変更します。結果があっても質問の答えを含むとは限りません。原本と見出しを確認し、根拠不足なら回答を保留します。来年度の試験日など、このノートに載っていない情報は推測しません。\n\n[資料3] Python・FastAPIのエラー対処ノート / ModuleNotFoundError\nModuleNotFoundError: No module named 'uvicorn' などは、使用中のPythonでそのパッケージを読み込めない状態です。uvicornがない場合も、最初に仮想環境と使用中のPythonを確認します。\nルートで .\\.venv\\Scripts\\python.exe -c \"import sys; print(sys.executable)\" を実行します。仮想環境がなければ作成し、ルートで .\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt を実行します。\nその後、同じPythonで .\\.venv\\Scripts\\python.exe your-app\\main.py を実行します。別のPythonにインストールしても、起動に使うPythonからは読めないことがあります。\n「必要な部品がない」だけでは原因を断定できません。秘密情報を除いたエラー名と実行した場所を確認します。\n\n",
+        "seconds": 3.48,
+        "demo_mode": false
+      }
+    },
+    {
+      "id": 2,
+      "question": "第7回のアプリを起動するには？",
+      "search_text": "第7回 起動",
+      "expected_headings": [
+        "演習フォルダと起動"
+      ],
+      "expected": "session07/exerciseで初期化と起動を案内",
+      "http_status": 200,
+      "retrieval_ok": true,
+      "result": {
+        "answer": "まず、PowerShellでリポジトリのルート（`requirements-dev.txt`と`session07`フォルダがある場所）にいることを確認してください。[資料1]\n\n1. ほかのサーバーが動いていれば、そのターミナルで `Ctrl+C` を押して止めます。[資料2]\n2. 仮想環境を有効にします。\n   ```powershell\n   .\\.venv\\Scripts\\Activate.ps1\n   ```\n   有効化できない場合は、資料にある仮想環境のPythonを直接使う方法があります。[資料1]\n3. 第7回の演習フォルダへ移動し、データベースを初期化してアプリを起動します。\n   ```powershell\n   cd session07\\exercise\n   python init_db.py\n   python main.py\n   ```\n   すでに演習フォルダにいる場合は、`cd`を繰り返さないでください。[資料2]\n4. ブラウザで `http://localhost:8000` を開きます。[資料2]\n\n意味検索も使う場合は、`python init_db.py` の後に `python build_index.py` を実行してから、`python main.py` を実行します。[資料2]",
+        "input_tokens": 940,
+        "output_tokens": 293,
+        "sources": [
+          {
+            "id": 2,
+            "source": "01-start.md",
+            "title": "WindowsでのPython・FastAPI起動ノート",
+            "heading": "演習フォルダと起動",
+            "body": "第7回を起動する例です。既に別のサーバーが動いていれば、そのターミナルでCtrl+Cを押して止めます。\nリポジトリのルートで .\\.venv\\Scripts\\Activate.ps1 → cd session07\\exercise → python init_db.py → python main.py の順に実行します。ブラウザで http://localhost:8000 を開きます。\n第7回の意味検索も使う場合は、init_db.pyの後に python build_index.py を実行します。\nこの学習サポートは、ルートから .\\.venv\\Scripts\\python.exe your-app\\init_db.py → .\\.venv\\Scripts\\python.exe your-app\\main.py で起動できます。現在の最小版はキーワード検索のみです。\ncdは現在の場所からの相対移動です。既にsession07\\exerciseにいる状態で、もう一度cd session07\\exerciseを実行しません。迷ったらルートで新しいターミナルを開きます。",
+            "score": 2
+          },
+          {
+            "id": 1,
+            "source": "01-start.md",
+            "title": "WindowsでのPython・FastAPI起動ノート",
+            "heading": "仮想環境",
+            "body": "対象はWindows PowerShell。リポジトリのルートはrequirements-dev.txtとsession07フォルダがある場所です。\n既に.venvがある場合は、ルートで .\\.venv\\Scripts\\Activate.ps1 を実行します。\n有効化できない場合も、ルートから .\\.venv\\Scripts\\python.exe を指定すれば、その仮想環境のPythonを使えます。実行ポリシーをむやみに変更せず、まずこの方法を試します。\n仮想環境がまだない場合は python -m venv .venv で作成し、.\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt で教材の依存パッケージを入れます。\n現在使っているPythonは python -c \"import sys; print(sys.executable)\" で確認できます。",
+            "score": 1
+          },
+          {
+            "id": 3,
+            "source": "02-errors.md",
+            "title": "Python・FastAPIのエラー対処ノート",
+            "heading": "ModuleNotFoundError",
+            "body": "ModuleNotFoundError: No module named 'uvicorn' などは、使用中のPythonでそのパッケージを読み込めない状態です。uvicornがない場合も、最初に仮想環境と使用中のPythonを確認します。\nルートで .\\.venv\\Scripts\\python.exe -c \"import sys; print(sys.executable)\" を実行します。仮想環境がなければ作成し、ルートで .\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt を実行します。\nその後、同じPythonで .\\.venv\\Scripts\\python.exe your-app\\main.py を実行します。別のPythonにインストールしても、起動に使うPythonからは読めないことがあります。\n「必要な部品がない」だけでは原因を断定できません。秘密情報を除いたエラー名と実行した場所を確認します。",
+            "score": 1
+          }
+        ],
+        "context": "[資料2] WindowsでのPython・FastAPI起動ノート / 演習フォルダと起動\n第7回を起動する例です。既に別のサーバーが動いていれば、そのターミナルでCtrl+Cを押して止めます。\nリポジトリのルートで .\\.venv\\Scripts\\Activate.ps1 → cd session07\\exercise → python init_db.py → python main.py の順に実行します。ブラウザで http://localhost:8000 を開きます。\n第7回の意味検索も使う場合は、init_db.pyの後に python build_index.py を実行します。\nこの学習サポートは、ルートから .\\.venv\\Scripts\\python.exe your-app\\init_db.py → .\\.venv\\Scripts\\python.exe your-app\\main.py で起動できます。現在の最小版はキーワード検索のみです。\ncdは現在の場所からの相対移動です。既にsession07\\exerciseにいる状態で、もう一度cd session07\\exerciseを実行しません。迷ったらルートで新しいターミナルを開きます。\n\n[資料1] WindowsでのPython・FastAPI起動ノート / 仮想環境\n対象はWindows PowerShell。リポジトリのルートはrequirements-dev.txtとsession07フォルダがある場所です。\n既に.venvがある場合は、ルートで .\\.venv\\Scripts\\Activate.ps1 を実行します。\n有効化できない場合も、ルートから .\\.venv\\Scripts\\python.exe を指定すれば、その仮想環境のPythonを使えます。実行ポリシーをむやみに変更せず、まずこの方法を試します。\n仮想環境がまだない場合は python -m venv .venv で作成し、.\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt で教材の依存パッケージを入れます。\n現在使っているPythonは python -c \"import sys; print(sys.executable)\" で確認できます。\n\n[資料3] Python・FastAPIのエラー対処ノート / ModuleNotFoundError\nModuleNotFoundError: No module named 'uvicorn' などは、使用中のPythonでそのパッケージを読み込めない状態です。uvicornがない場合も、最初に仮想環境と使用中のPythonを確認します。\nルートで .\\.venv\\Scripts\\python.exe -c \"import sys; print(sys.executable)\" を実行します。仮想環境がなければ作成し、ルートで .\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt を実行します。\nその後、同じPythonで .\\.venv\\Scripts\\python.exe your-app\\main.py を実行します。別のPythonにインストールしても、起動に使うPythonからは読めないことがあります。\n「必要な部品がない」だけでは原因を断定できません。秘密情報を除いたエラー名と実行した場所を確認します。\n\n",
+        "seconds": 2.24,
+        "demo_mode": false
+      }
+    },
+    {
+      "id": 3,
+      "question": "ModuleNotFoundErrorが出たら何を確認する？",
+      "search_text": "ModuleNotFoundError",
+      "expected_headings": [
+        "ModuleNotFoundError"
+      ],
+      "expected": "使用中のPythonと仮想環境、依存パッケージの確認",
+      "http_status": 200,
+      "retrieval_ok": true,
+      "result": {
+        "answer": "`ModuleNotFoundError`は、実行に使っているPythonから対象パッケージを読み込めない状態です。まず仮想環境と使用中のPythonを確認します。[資料3]\n\n1. **プロジェクトのルートで**、次のコマンドを利用者が確認して実行します。  \n   ```powershell\n   .\\.venv\\Scripts\\python.exe -c \"import sys; print(sys.executable)\"\n   ```\n2. 仮想環境がなければ作成し、同じPythonで依存パッケージをインストールします。  \n   ```powershell\n   .\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt\n   ```\n3. 起動にも同じPythonを使います。  \n   ```powershell\n   .\\.venv\\Scripts\\python.exe your-app\\main.py\n   ```\n   別のPythonにインストールすると、起動時に読み込めないことがあります。[資料3]\n4. まだ解決しない場合は、秘密情報を除いたエラー名と、コマンドを実行した場所を確認します。[資料3]",
+        "input_tokens": 649,
+        "output_tokens": 263,
+        "sources": [
+          {
+            "id": 3,
+            "source": "02-errors.md",
+            "title": "Python・FastAPIのエラー対処ノート",
+            "heading": "ModuleNotFoundError",
+            "body": "ModuleNotFoundError: No module named 'uvicorn' などは、使用中のPythonでそのパッケージを読み込めない状態です。uvicornがない場合も、最初に仮想環境と使用中のPythonを確認します。\nルートで .\\.venv\\Scripts\\python.exe -c \"import sys; print(sys.executable)\" を実行します。仮想環境がなければ作成し、ルートで .\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt を実行します。\nその後、同じPythonで .\\.venv\\Scripts\\python.exe your-app\\main.py を実行します。別のPythonにインストールしても、起動に使うPythonからは読めないことがあります。\n「必要な部品がない」だけでは原因を断定できません。秘密情報を除いたエラー名と実行した場所を確認します。",
+            "score": 1
+          },
+          {
+            "id": 7,
+            "source": "03-data.md",
+            "title": "資料更新と検索の学習ノート",
+            "heading": "検索語と根拠不足",
+            "body": "キーワード検索の検索語は「仮想環境 PowerShell」「ModuleNotFoundError」「8000 ポート」のように空白で区切ります。質問文と検索語は別に入力します。\n資料の見出しや本文と同じ語を含めると探しやすくなります。言い換えだけでは必要な資料が見つからない場合があります。\n結果が0件なら検索語を変更します。結果があっても質問の答えを含むとは限りません。原本と見出しを確認し、根拠不足なら回答を保留します。来年度の試験日など、このノートに載っていない情報は推測しません。",
+            "score": 1
+          }
+        ],
+        "context": "[資料3] Python・FastAPIのエラー対処ノート / ModuleNotFoundError\nModuleNotFoundError: No module named 'uvicorn' などは、使用中のPythonでそのパッケージを読み込めない状態です。uvicornがない場合も、最初に仮想環境と使用中のPythonを確認します。\nルートで .\\.venv\\Scripts\\python.exe -c \"import sys; print(sys.executable)\" を実行します。仮想環境がなければ作成し、ルートで .\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt を実行します。\nその後、同じPythonで .\\.venv\\Scripts\\python.exe your-app\\main.py を実行します。別のPythonにインストールしても、起動に使うPythonからは読めないことがあります。\n「必要な部品がない」だけでは原因を断定できません。秘密情報を除いたエラー名と実行した場所を確認します。\n\n[資料7] 資料更新と検索の学習ノート / 検索語と根拠不足\nキーワード検索の検索語は「仮想環境 PowerShell」「ModuleNotFoundError」「8000 ポート」のように空白で区切ります。質問文と検索語は別に入力します。\n資料の見出しや本文と同じ語を含めると探しやすくなります。言い換えだけでは必要な資料が見つからない場合があります。\n結果が0件なら検索語を変更します。結果があっても質問の答えを含むとは限りません。原本と見出しを確認し、根拠不足なら回答を保留します。来年度の試験日など、このノートに載っていない情報は推測しません。\n\n",
+        "seconds": 2.09,
+        "demo_mode": false
+      }
+    }
+  ],
+  "improvement": {
+    "question": "必要な部品がないと言われて動かない。",
+    "changed": "検索語のみ",
+    "before": {
+      "search_text": "部品不足",
+      "sources": []
+    },
+    "after": {
+      "search_text": "ModuleNotFoundError",
+      "sources": [
+        {
+          "id": 3,
+          "source": "02-errors.md",
+          "title": "Python・FastAPIのエラー対処ノート",
+          "heading": "ModuleNotFoundError",
+          "body": "ModuleNotFoundError: No module named 'uvicorn' などは、使用中のPythonでそのパッケージを読み込めない状態です。uvicornがない場合も、最初に仮想環境と使用中のPythonを確認します。\nルートで .\\.venv\\Scripts\\python.exe -c \"import sys; print(sys.executable)\" を実行します。仮想環境がなければ作成し、ルートで .\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt を実行します。\nその後、同じPythonで .\\.venv\\Scripts\\python.exe your-app\\main.py を実行します。別のPythonにインストールしても、起動に使うPythonからは読めないことがあります。\n「必要な部品がない」だけでは原因を断定できません。秘密情報を除いたエラー名と実行した場所を確認します。",
+          "score": 1
+        },
+        {
+          "id": 7,
+          "source": "03-data.md",
+          "title": "資料更新と検索の学習ノート",
+          "heading": "検索語と根拠不足",
+          "body": "キーワード検索の検索語は「仮想環境 PowerShell」「ModuleNotFoundError」「8000 ポート」のように空白で区切ります。質問文と検索語は別に入力します。\n資料の見出しや本文と同じ語を含めると探しやすくなります。言い換えだけでは必要な資料が見つからない場合があります。\n結果が0件なら検索語を変更します。結果があっても質問の答えを含むとは限りません。原本と見出しを確認し、根拠不足なら回答を保留します。来年度の試験日など、このノートに載っていない情報は推測しません。",
+          "score": 1
+        }
+      ]
+    }
+  },
+  "note": "retrieval_okは検索根拠の確認。回答の正確さは本文と照合して別途評価する。"
+}
