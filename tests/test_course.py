@@ -30,7 +30,7 @@ def load_app(tmp_path, monkeypatch):
         sys.modules.pop(name, None)
 
 
-@pytest.mark.parametrize('relative,stage', [('sample-app',8), ('your-app',8),
+@pytest.mark.parametrize('relative,stage', [('sample-app',8),
                                          ('session05/exercise',5),
                                          ('session06/exercise',6),
                                          ('session07/exercise',7)] +
@@ -288,3 +288,90 @@ def test_api_errors_and_incomplete(load_app, monkeypatch):
     result = TestClient(main.app).post('/api/ask',json={'question':'a','mode':'plain'})
     assert result.status_code == 504
     assert 'example.test' not in result.text
+
+
+@pytest.mark.parametrize('case', json.loads(
+    (ROOT / 'your-app/evaluation-cases.json').read_text(encoding='utf-8')),
+    ids=lambda case: f"Q{case['id']}")
+def test_study_support_questions(load_app, case):
+    main, _ = load_app('your-app')
+    response = TestClient(main.app).post('/api/ask', json={
+        'question':case['question'], 'search_text':case['search_text'], 'top_k':3})
+    assert response.status_code == 200
+    data = response.json()
+    assert set(case['expected_headings']) <= {c['heading'] for c in data['sources']}
+    assert data['answer']
+    if case.get('expect_no_sources'):
+        assert data['sources'] == []
+        assert data['input_tokens'] == data['output_tokens'] == 0
+
+
+@pytest.mark.parametrize('mode', ['plain', 'context', 'vector', 'tools'])
+def test_study_support_only_keyword(load_app, mode):
+    main, _ = load_app('your-app')
+    response = TestClient(main.app).post('/api/ask', json={
+        'question':'仮想環境を使いたい', 'search_text':'仮想環境', 'mode':mode})
+    assert response.status_code == 422
+
+
+def test_study_support_boundaries(load_app, monkeypatch):
+    main, _ = load_app('your-app')
+    client = TestClient(main.app)
+    assert 'つまずき案内' in client.get('/').text
+    for path in ['/.env', '/classroom.db', '/settings.py', '/data/01-start.md']:
+        assert client.get(path).status_code == 404
+    for payload in [{'question':' '}, {'question':'a'*501}, {'question':'a','top_k':6}]:
+        assert client.post('/api/ask', json=payload).status_code == 422
+    assert client.post('/api/ask', json={'question':'a','search_text':' '}).status_code == 400
+    llm = importlib.import_module('llm')
+    monkeypatch.setattr(llm, 'DEMO_MODE', False)
+    def unexpected_client():
+        pytest.fail('検索0件では外部APIを呼ばない')
+    monkeypatch.setattr(llm, 'make_client', unexpected_client)
+    assert client.post('/api/ask', json={'question':'a','search_text':'zzzz-no-match'}).status_code == 200
+
+
+def test_study_support_limits(load_app, monkeypatch):
+    main, _ = load_app('your-app')
+    client = TestClient(main.app)
+    monkeypatch.setattr(main.time, 'monotonic', lambda:1000.0)
+    payload = {'question':'仮想環境を使いたい', 'search_text':'仮想環境'}
+    for _ in range(10):
+        assert client.post('/api/ask', json=payload).status_code == 200
+    assert client.post('/api/ask', json=payload).status_code == 429
+    monkeypatch.setattr(main.time, 'monotonic', lambda:1061.0)
+    assert client.post('/api/ask', json=payload).status_code == 200
+    main.request_count = 100
+    assert client.post('/api/ask', json=payload).status_code == 429
+
+
+def test_study_support_api_timeout(load_app, monkeypatch):
+    main, _ = load_app('your-app')
+    from openai import APITimeoutError
+    def fail(question, chunks):
+        raise APITimeoutError(request=httpx.Request('POST','https://example.test'))
+    monkeypatch.setattr(main,'ask_with_context',fail)
+    response = TestClient(main.app).post('/api/ask', json={
+        'question':'仮想環境を使いたい', 'search_text':'仮想環境'})
+    assert response.status_code == 504
+    assert 'example.test' not in response.text
+
+
+def test_study_support_free_mode_cannot_enable_api(load_app, monkeypatch):
+    load_app('your-app')
+    monkeypatch.setenv('DEMO_MODE', 'false')
+    settings = importlib.reload(importlib.import_module('settings'))
+    assert settings.FREE_MODE is True
+    assert settings.DEMO_MODE is True
+    llm = importlib.import_module('llm')
+    with pytest.raises(ValueError, match='無料モード'):
+        llm.make_client()
+
+
+def test_study_support_evaluator_rejects_api(load_app, monkeypatch):
+    _, directory = load_app('your-app')
+    import runpy
+    monkeypatch.setattr(sys, 'argv', ['evaluate.py', '--api'])
+    with pytest.raises(SystemExit) as error:
+        runpy.run_path(str(directory / 'evaluate.py'), run_name='__main__')
+    assert error.value.code == 2

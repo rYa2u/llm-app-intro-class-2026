@@ -22,3 +22,8 @@ li { margin-bottom: 22px; }
 small, footer { color: #526879; }
 summary { cursor: pointer; }
 footer { margin-top: 32px; font-size: .85rem; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.example { margin: 0; background: #e8f4f1; color: #125c53; border-color: #75a69d; font-size: .95rem; }
+#search-help { color: #526879; font-size: .9rem; }
+small { font-size: .875rem; }
+@media (max-width: 480px) { main { padding: 24px 14px; } form, section, details { padding: 16px; } }

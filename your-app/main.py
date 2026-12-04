@@ -1,4 +1,4 @@
-"""授業資料アシスタント。実行: python main.py"""
+"""Python・FastAPIのつまずき案内。実行: python main.py"""
 import threading
 import time
 from typing import Literal
@@ -8,22 +8,19 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from openai import APIError, APITimeoutError, RateLimitError
 from settings import BASE_DIR, DATABASE, DEMO_MODE
-from llm import ask_plain, ask_with_context, build_context
-from knowledge import init_documents, all_chunks, search_keyword
-from embeddings import search_vector
-from assignment_tools import init_assignments, ask_assignments
+from llm import ask_with_context, build_context
+from knowledge import init_documents, search_keyword
 
 # DBが無い初回だけ資料を登録。更新はサーバーを止めてinit_db.pyを実行する。
 if not DATABASE.exists():
     init_documents()
-init_assignments()
 
-app = FastAPI(title='授業資料アシスタント')
+app = FastAPI(title='Python・FastAPI つまずき案内')
 
 
 class Question(BaseModel):
     question: str = Field(min_length=1, max_length=500)
-    mode: Literal['plain', 'context', 'keyword', 'vector', 'tools'] = 'keyword'
+    mode: Literal['keyword'] = 'keyword'
     search_text: str = Field(default='', max_length=100)
     top_k: int = Field(default=3, ge=1, le=5)
 
@@ -62,22 +59,10 @@ def ask(request: Question):
     started = time.monotonic()
     chunks = []
     try:
-        # ここが処理の分かれ道。選んだ方式だけを実行する。
-        if request.mode == 'plain':
-            result = ask_plain(question)
-        elif request.mode == 'context':
-            chunks = all_chunks()
-            result = ask_with_context(question, chunks)
-        elif request.mode == 'keyword':
-            if not request.search_text.strip():
-                raise ValueError('検索語を空白区切りで入力してください。例: SQLite 保存')
-            chunks = search_keyword(request.search_text, request.top_k)
-            result = ask_with_context(question, chunks)
-        elif request.mode == 'vector':
-            chunks = search_vector(question, request.top_k)
-            result = ask_with_context(question, chunks)
-        elif request.mode == 'tools':
-            result = ask_assignments(question)
+        if not request.search_text.strip():
+            raise ValueError('検索語を空白区切りで入力してください。例: 仮想環境 PowerShell')
+        chunks = search_keyword(request.search_text, request.top_k)
+        result = ask_with_context(question, chunks)
     except NotImplementedError as error:
         raise HTTPException(status_code=501, detail=str(error)) from None
     except ValueError as error:

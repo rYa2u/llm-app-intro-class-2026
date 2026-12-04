@@ -3,39 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>授業資料アシスタント</title>
+  <title>Python・FastAPI つまずき案内</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
 <main>
-  <header><p class="eyebrow">LLM APP INTRO / 2026</p><h1>授業資料アシスタント</h1>
-  <p>資料を調べ、根拠を確認しながら学ぶ。</p></header>
+  <header><p class="eyebrow">PYTHON STUDY SUPPORT</p><h1>Python・FastAPI<br>つまずき案内</h1>
+  <p>起動できない、変更が反映されない。学習ノートを調べて、次に確認する手順を見つけよう。</p></header>
   <p id="mode-status" role="status">設定を確認しています…</p>
   <form id="question-form">
-    <label for="mode">回答の方式</label>
-    <select id="mode">
-      <option value="plain">資料なし</option>
-      <option value="context">資料全体を渡す</option>
-      <option value="keyword" selected>キーワード検索</option>
-      <option value="vector">意味検索（デモ時は疑似ベクトル）</option>
-      <option value="tools">課題DB（架空データ）</option>
-    </select>
+    <p>よくある困りごとから入力できます。</p>
+    <div class="examples">
+      <button type="button" class="example" data-question="Windowsで仮想環境を有効にするには？" data-search="仮想環境 PowerShell">仮想環境を使いたい</button>
+      <button type="button" class="example" data-question="ModuleNotFoundError: No module named 'uvicorn' が出たら？" data-search="ModuleNotFoundError uvicorn">uvicornが見つからない</button>
+      <button type="button" class="example" data-question="8000番ポートが使用中で起動できない。" data-search="8000 ポート">ポートが使用中</button>
+      <button type="button" class="example" data-question=".envを変更したのに動きが変わらない。" data-search="変更 反映 .env">変更が反映されない</button>
+    </div>
     <label for="question">質問</label>
-    <textarea id="question" maxlength="500" required rows="3" placeholder="SQLiteにデータを保存するには？"></textarea>
+    <textarea id="question" maxlength="500" required rows="3" placeholder="例：uvicornがないと言われて起動できません。"></textarea>
     <div id="search-options">
-      <label for="search-text">検索語（キーワード検索で使用）</label>
-      <input id="search-text" maxlength="100" value="SQLite 保存" placeholder="単語を空白で区切る">
+      <label for="search-text">検索語</label>
+      <input id="search-text" maxlength="100" required value="仮想環境 PowerShell" aria-describedby="search-help" placeholder="例：ModuleNotFoundError uvicorn">
+      <p id="search-help">エラー名や調べたい単語を、空白で区切って入力してください。質問に合わせて検索語も変えます。</p>
       <label for="top-k">検索結果の上位件数</label>
       <select id="top-k"><option>1</option><option selected>3</option><option>5</option></select>
     </div>
-    <button id="send-button" type="submit">質問する</button>
+    <p>APIキー・個人情報・端末ログ全体は貼り付けないでください。</p>
+    <button id="send-button" type="submit">ノートを調べる</button>
   </form>
   <p id="status" role="status" aria-live="polite"></p>
-  <section aria-labelledby="answer-title"><h2 id="answer-title">回答</h2><div id="answer">質問すると、ここに回答が表示されます。</div></section>
-  <section id="sources-section"><h2>LLMに渡した資料</h2><p>回答の引用IDと本文を照合してください。資料があるだけで正答とは限りません。</p><ul id="sources"></ul></section>
+  <section aria-labelledby="answer-title"><h2 id="answer-title">ノートの抜粋</h2><div id="answer">検索すると、ここに関連するノートが表示されます。</div></section>
+  <section id="sources-section"><h2>参照した学習ノート</h2><p>回答の[資料ID]と本文を照合してください。説明はWindows PowerShellとこの授業の教材を対象にしています。</p><ul id="sources"></ul></section>
   <details id="debug-section"><summary>学習用：送った資料と実行結果</summary><pre id="debug"></pre></details>
-  <footer>教材用・1問ずつ回答します。個人情報や秘密情報を入力しないでください。</footer>
+  <footer>ノートは2026年12月4日に整理。コマンドを自動実行する機能はありません。内容と実行場所を確認してから操作してください。</footer>
 </main>
 </body>
 </html>
